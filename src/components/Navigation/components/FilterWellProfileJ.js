@@ -3,37 +3,31 @@ import TextField from '@material-ui/core/TextField';
 import Autocomplete from '@material-ui/lab/Autocomplete';
 import { NavigationContext } from '../NavigationContext';
 
-const wellTypesList = [
-  "Gas",
-  "Injection",
-  "Oil",
-  "Oil and Gas",
-  "P&A",
-  "Unknown",
-  "Water",
-];
+
+
+const profileList = ["Directional", "Horizontal", "SideTracked", "Vertical"];
 
 
 
 
 
-export default function FilterWellTypeJ() {
+export default function FilterWellProfileJ() {
     const [stateNav, setStateNav] = useContext(NavigationContext)
-    const [typeName, setTypeName] = React.useState(stateNav.typeName ? stateNav.typeName : null);
+    const [profileName, setProfileName] = React.useState(stateNav.profileName ? stateNav.profileName : null);
 
 
-    const handleTypeChange = value => {
+    const handleProfileChange = value => {
       let filter;
       if(value && value.length) {
-        filter = ['match', ['get', 'wellType'], value, true, false]
-        setStateNav(stateNav => ({ ...stateNav, typeName:value}))
-        setTypeName(value)
+        filter = ['match', ['get', 'wellBoreProfile'], value, true, false]
+        setStateNav(stateNav => ({ ...stateNav, profileName:value}))
+        setProfileName(value)
       }
       else {
         filter = null
-        setStateNav(stateNav => ({ ...stateNav, typeName: null}))
+        setStateNav(stateNav => ({ ...stateNav, profileName: null}))
       }
-      setStateNav(stateNav => ({ ...stateNav, filterWellType: filter}))
+      setStateNav(stateNav => ({ ...stateNav, filterWellProfile: filter}))
       };
   
 
@@ -43,27 +37,24 @@ export default function FilterWellTypeJ() {
    
   return (
     <Autocomplete 
-    defaultValue={stateNav.typeName}
+    defaultValue={stateNav.profileName}
     onChange={(event, newValue) => {
-         handleTypeChange(newValue);
+         handleProfileChange(newValue);
        }}
     multiple
-    options={wellTypesList}
+    options={profileList}
     renderInput={params => (
       <TextField
         {...params}
         variant="outlined"
-        label="Jacob's Well Type Filter"
-        placeholder="Oil and Gas..."
+        label="Jacob's Profile Filter"
+        placeholder="Horizontal..."
         fullWidth
       />
     )}  
     disableListWrap
-    id="virtualize-well-types"
+    id="virtualize-well-profiles"
     style={{ maxWidth: 300, minWidth: 120 }}
     />
   )
-
-
-
 }
