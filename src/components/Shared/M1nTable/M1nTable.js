@@ -34,82 +34,210 @@ const useStyles = makeStyles((theme) => ({
 
 ////////////HeadCells begin///////////////////////////////////////////////
 const OwnersHeadCells = [
-  { id: "name", numeric: false, disablePadding: true, label: "Name" },
   {
-    id: "ownershipType",
-    numeric: false,
-    disablePadding: false,
+    name: "id",
+    options: {
+      display: false,
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+      viewColumns: false,
+    },
+  },
+  { name: "name", label: "Name" },
+  {
+    name: "ownershipType",
     label: "Entity",
   },
-  { id: "interestType", numeric: false, disablePadding: false, label: "Type" },
+  { name: "interestType", label: "Type" },
   {
-    id: "ownershipPercentage",
-    numeric: true,
-    disablePadding: false,
+    name: "ownershipPercentage",
     label: "Interest",
   },
   {
-    id: "appraisedValue",
-    numeric: true,
-    disablePadding: false,
+    name: "appraisedValue",
     label: "Appraised Value",
-    money: true,
   },
-  { id: "tags", numeric: false, disablePadding: false, label: "Tags" },
-  // { id: "contacts", numeric: false, disablePadding: false, label: "Contacts" },//////////////temporary while contats are defined
-  { id: "comments", numeric: false, disablePadding: false, label: "Comments" },
-  { id: "isTracked", numeric: false, disablePadding: false, label: "" },
+  {
+    name: "tags",
+    label: "Tags",
+    options: {
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+    },
+  },
+  {
+    name: "commentsCounter",
+    label: "Comments",
+    options: {
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+    },
+  },
+  {
+    name: "isTracked",
+    label: " ",
+    options: {
+      filter: false,
+      searchable: false,
+      download: false,
+      print: false,
+      viewColumns: false,
+    },
+  },
 ];
 
 const WellsHeadCells = [
-  { id: "api", numeric: false, disablePadding: false, label: "API" },
-  { id: "wellName", numeric: false, disablePadding: false, label: "Well" },
-  { id: "operator", numeric: false, disablePadding: false, label: "Operator" },
-  { id: "wellType", numeric: false, disablePadding: false, label: "Type" },
   {
-    id: "wellBoreProfile",
-    numeric: false,
-    disablePadding: false,
+    name: "id",
+    options: {
+      display: false,
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+      viewColumns: false,
+    },
+  },
+  { name: "api", label: "API" },
+  { name: "wellName", label: "Well" },
+  { name: "operator", label: "Operator" },
+  { name: "wellType", label: "Type" },
+  {
+    name: "wellBoreProfile",
     label: "Profile",
   },
-  { id: "tags", numeric: false, disablePadding: false, label: "Tags" },
-  { id: "ownerCount", numeric: true, disablePadding: false, label: "Owners" },
-  { id: "comments", numeric: false, disablePadding: false, label: "Comments" },
-  { id: "isTracked", numeric: false, disablePadding: false, label: "" },
+  {
+    name: "tags",
+    label: "Tags",
+    options: {
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+    },
+  },
+  {
+    name: "ownerCount",
+    label: "Owners",
+    options: {
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+    },
+  },
+  {
+    name: "commentsCounter",
+    label: "Comments",
+    options: {
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+    },
+  },
+  {
+    name: "isTracked",
+    label: " ",
+    options: {
+      filter: false,
+      searchable: false,
+      download: false,
+      print: false,
+      viewColumns: false,
+    },
+  },
 ];
 
 const ContactsHeadCells = [
-  { id: "name", numeric: false, disablePadding: true, label: "Name" },
-  { id: "email", numeric: false, disablePadding: false, label: "Email" },
   {
-    id: "phone",
-    numeric: false,
-    disablePadding: false,
+    name: "_id",
+    options: {
+      display: false,
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+      viewColumns: false,
+    },
+  },
+  { name: "name", label: "Name" },
+  { name: "email", label: "Email" },
+  {
+    name: "phone",
     label: "Phone",
   },
   {
-    id: "openDealsAmount",
-    numeric: false,
-    disablePadding: false,
+    name: "openDealsAmount",
     label: "Open Deals Amount",
     money: true,
   },
   {
-    id: "salesOwner",
-    numeric: false,
-    disablePadding: false,
+    name: "salesOwner",
     label: "Sales Owner",
   },
   {
-    id: "createAt",
-    numeric: false,
-    disablePadding: false,
+    name: "createAt",
     label: "Create At",
   },
-  { id: "tags", numeric: false, disablePadding: false, label: "Tags" },
-  { id: "owners", numeric: false, disablePadding: false, label: "Owners" },
-  { id: "comments", numeric: false, disablePadding: false, label: "Comments" },
-  { id: "isTracked", numeric: false, disablePadding: false, label: "" },
+  {
+    name: "tags",
+    label: "Tags",
+    options: {
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+    },
+  },
+  // {
+  //   name: "owners",
+  //   label: "Owners",
+  //   options: {
+  //     filter: false,
+  //     searchable: false,
+  //     sort: false,
+  //     download: false,
+  //     print: false,
+  //   },
+  // },
+  {
+    name: "commentsCounter",
+    label: "Comments",
+    options: {
+      filter: false,
+      searchable: false,
+      sort: false,
+      download: false,
+      print: false,
+    },
+  },
+  {
+    name: "isTracked",
+    label: " ",
+    options: {
+      filter: false,
+      searchable: false,
+      download: false,
+      print: false,
+      viewColumns: false,
+    },
+  },
 ];
 
 ////////////HeadCells end///////////////////////////////////////////////
@@ -246,9 +374,8 @@ export default function Contacts(props) {
       ) {
         dataOwners.owners.results.forEach((owner) => {
           owner.isTracked = true;
-          owner.commentsCounter = "";
-          owner.tagSample = [];
-          owner.tagsCounter = "";
+          owner.commentsCounter = 0;
+          owner.tags = [[], 0];
 
           for (let i = 0; i < dataCommentsCounter.commentsCounter.length; i++) {
             if (owner.id === dataCommentsCounter.commentsCounter[i]._id) {
@@ -259,8 +386,11 @@ export default function Contacts(props) {
           }
           for (let i = 0; i < dataTagSamples.tagSamples.length; i++) {
             if (owner.id === dataTagSamples.tagSamples[i]._id) {
-              owner.tagSample = dataTagSamples.tagSamples[i].tags;
-              owner.tagsCounter = dataTagSamples.tagSamples[i].total;
+              owner.tags = [
+                dataTagSamples.tagSamples[i].tags,
+                dataTagSamples.tagSamples[i].total,
+              ];
+
               break;
             }
           }
@@ -269,7 +399,7 @@ export default function Contacts(props) {
         setRows(dataOwners.owners.results);
         setHeader("Owners");
         setColumns(OwnersHeadCells);
-        setAddAble(true);
+        setAddAble(false);
         setStateApp((state) => ({
           ...state,
           owners: dataOwners.owners.results,
@@ -333,9 +463,8 @@ export default function Contacts(props) {
       ) {
         dataWells.wells.results.forEach((well) => {
           well.isTracked = true;
-          well.commentsCounter = "";
-          well.tagSample = [];
-          well.tagsCounter = "";
+          well.commentsCounter = 0;
+          well.tags = [[], 0];
 
           for (let i = 0; i < dataCommentsCounter.commentsCounter.length; i++) {
             if (well.id === dataCommentsCounter.commentsCounter[i]._id) {
@@ -346,8 +475,11 @@ export default function Contacts(props) {
           }
           for (let i = 0; i < dataTagSamples.tagSamples.length; i++) {
             if (well.id === dataTagSamples.tagSamples[i]._id) {
-              well.tagSample = dataTagSamples.tagSamples[i].tags;
-              well.tagsCounter = dataTagSamples.tagSamples[i].total;
+              well.tags = [
+                dataTagSamples.tagSamples[i].tags,
+                dataTagSamples.tagSamples[i].total,
+              ];
+
               break;
             }
           }
@@ -410,7 +542,7 @@ export default function Contacts(props) {
 
         setHeader("Owners Per Well");
         setColumns(OwnersHeadCells);
-        setAddAble(true);
+        setAddAble(false);
 
         getCommentsCounter({
           variables: { objectsIdsArray, userId: user._id }, //////stateApp.user._id////////temporary while signed user fixed
@@ -438,9 +570,8 @@ export default function Contacts(props) {
       dataTagSamples.tagSamples
     ) {
       dataWellOwners.wellOwners.forEach((wellOwner) => {
-        wellOwner.commentsCounter = "";
-        wellOwner.tagSample = [];
-        wellOwner.tagsCounter = "";
+        wellOwner.commentsCounter = 0;
+        wellOwner.tags = [[], 0];
 
         for (let i = 0; i < dataCommentsCounter.commentsCounter.length; i++) {
           if (wellOwner.id === dataCommentsCounter.commentsCounter[i]._id) {
@@ -452,8 +583,11 @@ export default function Contacts(props) {
 
         for (let i = 0; i < dataTagSamples.tagSamples.length; i++) {
           if (wellOwner.id === dataTagSamples.tagSamples[i]._id) {
-            wellOwner.tagSample = dataTagSamples.tagSamples[i].tags;
-            wellOwner.tagsCounter = dataTagSamples.tagSamples[i].total;
+            wellOwner.tags = [
+              dataTagSamples.tagSamples[i].tags,
+              dataTagSamples.tagSamples[i].total,
+            ];
+
             break;
           }
         }
@@ -481,7 +615,7 @@ export default function Contacts(props) {
   /////temporary /////
 
   const ContactExample = {
-    id: "1234",
+    _id: "1234",
     name: "James",
     lastName: "Sampleton",
     account: "Widgetz.io (sample)",
@@ -495,7 +629,7 @@ export default function Contacts(props) {
     doNotDisturb: "No",
     addres: "1552 camp st",
     zipcode: 92093,
-    openDealsAmount: "7000",
+    openDealsAmount: "$7,000",
     createAt: "11 days ago",
   };
 
@@ -512,7 +646,7 @@ export default function Contacts(props) {
     ) {
       setRows([
         {
-          id: ContactExample.id,
+          _id: ContactExample._id,
           name: `${ContactExample.name} ${ContactExample.lastName}`,
           email: ContactExample.email,
           phone: ContactExample.mobilePhone,
@@ -522,19 +656,21 @@ export default function Contacts(props) {
           isTracked:
             dataTracks.tracksByUserAndObjectType.length !== 0 &&
             dataTracks.tracksByUserAndObjectType[0].trackOn ===
-              ContactExample.id,
+              ContactExample._id
+              ? true
+              : false,
           commentsCounter:
             dataCommentsCounter.commentsCounter.length > 0
               ? dataCommentsCounter.commentsCounter[0].total
-              : "",
-          tagSample:
+              : 0,
+          tags: [
             dataTagSamples.tagSamples.length > 0
               ? dataTagSamples.tagSamples[0].tags
-              : "",
-          tagsCounter:
+              : [],
             dataTagSamples.tagSamples.length > 0
               ? dataTagSamples.tagSamples[0].total
-              : "",
+              : 0,
+          ],
         },
       ]);
       setHeader("Contacts");
