@@ -1,18 +1,20 @@
-import React from "react";
 import gql from "graphql-tag";
 
 export const CONTACTSQUERY = gql`
-  query getContacts($contactsIdArray: [String]) {
-    contacts(contactsIdArray: $contactsIdArray) {
-      success
-      message
-      results {
-        id
-        name
-        email
-        phone
-        addres
-      }
+  query getContacts {
+    contacts {
+      _id
+      name
+      address1
+      address2
+      city
+      state
+      zip
+      phone
+      mobile
+      email
+      owners
+      ts
     }
   }
 `;
