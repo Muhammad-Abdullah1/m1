@@ -10,6 +10,7 @@ import { USERBYEMAIL } from "../../../graphQL/useQueryUserByEmail"; ////////////
 import { AppContext } from "../../../AppContext";
 import { MapControlsContext } from "../../MapControls/MapControlsContext";
 import { MapContext } from "../../Map/MapContext";
+import SimpleUserTable from "../../Providers/TrackWellsProvider";
 
 
 const useStyles = makeStyles({
@@ -33,23 +34,17 @@ const useStyles = makeStyles({
   }
 });
 
+
+const data2 = SimpleUserTable;
+
+
+
 export default function FilterOwnerCount() {
   const classes = useStyles();
   const [stateNav, setStateNav] = useContext(NavigationContext);
-  // const [valueMinDisplay, setValueMinDisplay] = useState("");
-  // const [valueMaxDisplay, setValueMaxDisplay] = useState("");
-  // const [noOwners , setNoOwners] = useState(false);
-  // const [owners , setOwners] = useState(false);
-
-
   const [tracks , setTracks] = useState(false);
   const [idArray , setIdArray] = useState(null);
   const [firstWell , setFirstWell] = useState(null);
-
-  // const [ownerCountWell, setOwnerCountWell] = useState(
-  //   stateNav.ownerCountWell ? stateNav.ownerCountWell : []
-  // );
-
   const [stateMapControls, setStateMapControls] = useContext(
     MapControlsContext
   );
