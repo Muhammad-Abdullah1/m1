@@ -19,6 +19,7 @@ import { anyToDate } from "@amcharts/amcharts4/.internal/core/utils/Utils";
 import { IconButton } from "@material-ui/core";
 import Tooltip from "@material-ui/core/Tooltip";
 import FieldContent from "./components/FieldContent";
+import LocationCityIcon from "@material-ui/icons/LocationCity";
 
 const useStyles = makeStyles((theme) => ({
   Contacts: {
@@ -179,49 +180,49 @@ export default function ContactDetailCard(props) {
                   {/* {contactData.name} */}
 
                   <FieldContent
-                    header
-                    name="name"
+                    noMargin
                     id={contactData._id}
-                    show={contactData.name ? contactData.name : "none"}
+                    content={{ name: contactData.name }}
                   >
                     {(contactData.facebook ||
                       contactData.twitte ||
                       contactData.linkedln) && (
-                      <section className={classes.socialMediaSection}>
+                      <span className={classes.socialMediaSection}>
                         {contactData.facebook && (
-                          <a href={"https://" + contactData.facebook}>
+                          <a
+                            href={"https://" + contactData.facebook}
+                            target="_blank"
+                          >
                             <FacebookIcon />
                           </a>
                         )}
                         {contactData.twitter && (
-                          <a href={"https://" + contactData.twitter}>
+                          <a
+                            href={"https://" + contactData.twitter}
+                            target="_blank"
+                          >
                             <TwitterIcon className={classes.twitterIcon} />
                           </a>
                         )}
                         {contactData.linkedln && (
-                          <a href={"https://" + contactData.linkedln}>
+                          <a
+                            href={"https://" + contactData.linkedln}
+                            target="_blank"
+                          >
                             <LinkedInIcon />
                           </a>
                         )}
-                      </section>
+                      </span>
                     )}
                   </FieldContent>
                 </h1>
                 <h4>
                   <FieldContent
+                    childrenLeft
+                    noMargin
                     name="Address"
                     id={contactData._id}
-                    show={
-                      (contactData.address1 && contactData.address1 !== "") ||
-                      (contactData.address2 && contactData.address2 !== "") ||
-                      (contactData.city && contactData.city !== "") ||
-                      (contactData.state && contactData.state !== "") ||
-                      (contactData.zip && contactData.zip !== "") ||
-                      (contactData.country && contactData.country !== "")
-                        ? true
-                        : "none"
-                    }
-                    compound={{
+                    content={{
                       address1: contactData.address1,
                       address2: contactData.address2,
                       city: contactData.city,
@@ -239,24 +240,20 @@ export default function ContactDetailCard(props) {
 
                 <h4>
                   <FieldContent
+                    childrenLeft
+                    noMargin
                     name={"Company Name Or Job Title"}
                     id={contactData._id}
-                    show={
-                      (contactData.companyName &&
-                        contactData.companyName !== "") ||
-                      (contactData.jobTitle && contactData.jobTitle !== "")
-                        ? true
-                        : "none"
-                    }
-                    compound={{
+                    content={{
                       companyName: contactData.companyName,
                       jobTitle: contactData.jobTitle,
                     }}
-                  />
-
-                  {/* {`${contactData.companyName ? contactData.companyName : ""}${
-                    contactData.companyName && contactData.jobTitle ? " - " : ""
-                  }${contactData.jobTitle ? contactData.jobTitle : ""}`} */}
+                  >
+                    <LocationCityIcon
+                      className={classes.addressIcon}
+                      fontSize="small"
+                    />
+                  </FieldContent>
                 </h4>
               </div>
             </div>
@@ -283,13 +280,14 @@ export default function ContactDetailCard(props) {
               </Grid>
               <Grid item xs={7}>
                 <FieldContent
-                  name="primaryEmail"
+                  onlyChildren
                   id={contactData._id}
-                  show={
-                    contactData.primaryEmail ? contactData.primaryEmail : "none"
-                  }
+                  content={{ primaryEmail: contactData.primaryEmail }}
                 >
-                  <a href={`mailto:${contactData.primaryEmail}`}>
+                  <a
+                    href={`mailto:${contactData.primaryEmail}`}
+                    target="_blank"
+                  >
                     {contactData.primaryEmail}
                   </a>
                 </FieldContent>
@@ -300,15 +298,14 @@ export default function ContactDetailCard(props) {
               </Grid>
               <Grid item xs={7}>
                 <FieldContent
-                  name="secondaryEmail"
+                  onlyChildren
                   id={contactData._id}
-                  show={
-                    contactData.secondaryEmail
-                      ? contactData.secondaryEmail
-                      : "none"
-                  }
+                  content={{ secondaryEmail: contactData.secondaryEmail }}
                 >
-                  <a href={`mailto:${contactData.secondaryEmail}`}>
+                  <a
+                    href={`mailto:${contactData.secondaryEmail}`}
+                    target="_blank"
+                  >
                     {contactData.secondaryEmail}
                   </a>
                 </FieldContent>
@@ -318,27 +315,30 @@ export default function ContactDetailCard(props) {
                 <p className="dataLabels">Mobile Phone</p>
               </Grid>
               <Grid item xs={7}>
-                <FieldContent name="mobilePhone" id={contactData._id}>
-                  {contactData.mobilePhone}
-                </FieldContent>
+                <FieldContent
+                  id={contactData._id}
+                  content={{ mobilePhone: contactData.mobilePhone }}
+                />
               </Grid>
 
               <Grid item xs={5}>
                 <p className="dataLabels">Home Phone</p>
               </Grid>
               <Grid item xs={7}>
-                <FieldContent name="homePhone" id={contactData._id}>
-                  {contactData.homePhone}
-                </FieldContent>
+                <FieldContent
+                  id={contactData._id}
+                  content={{ homePhone: contactData.homePhone }}
+                />
               </Grid>
 
               <Grid item xs={5}>
                 <p className="dataLabels">Alternate Phone</p>
               </Grid>
               <Grid item xs={7}>
-                <FieldContent name="alternatePhone" id={contactData._id}>
-                  {contactData.alternatePhone}
-                </FieldContent>
+                <FieldContent
+                  id={contactData._id}
+                  content={{ alternatePhone: contactData.alternatePhone }}
+                />
               </Grid>
 
               <Grid item xs={5}>
@@ -348,17 +348,7 @@ export default function ContactDetailCard(props) {
                 <FieldContent
                   name=""
                   id={contactData._id}
-                  show={
-                    (contactData.address1 && contactData.address1 !== "") ||
-                    (contactData.address2 && contactData.address2 !== "") ||
-                    (contactData.city && contactData.city !== "") ||
-                    (contactData.state && contactData.state !== "") ||
-                    (contactData.zip && contactData.zip !== "") ||
-                    (contactData.country && contactData.country !== "")
-                      ? true
-                      : "none"
-                  }
-                  compound={{
+                  content={{
                     address1: contactData.address1,
                     address2: contactData.address2,
                     city: contactData.city,
@@ -376,19 +366,7 @@ export default function ContactDetailCard(props) {
                 <FieldContent
                   name=""
                   id={contactData._id}
-                  show={
-                    (contactData.address1Alt &&
-                      contactData.address1Alt !== "") ||
-                    (contactData.address2Alt &&
-                      contactData.address2Alt !== "") ||
-                    (contactData.cityAlt && contactData.cityAlt !== "") ||
-                    (contactData.stateAlt && contactData.stateAlt !== "") ||
-                    (contactData.zipAlt && contactData.zipAlt !== "") ||
-                    (contactData.countryAlt && contactData.countryAlt !== "")
-                      ? true
-                      : "none"
-                  }
-                  compound={{
+                  content={{
                     address1Alt: contactData.address1Alt,
                     address2Alt: contactData.address2Alt,
                     cityAlt: contactData.cityAlt,
@@ -405,9 +383,10 @@ export default function ContactDetailCard(props) {
                 <p className="dataLabels">Relatives</p>
               </Grid>
               <Grid item xs={7}>
-                <FieldContent name="relatives" id={contactData._id}>
-                  {contactData.relatives}
-                </FieldContent>
+                <FieldContent
+                  id={contactData._id}
+                  content={{ relatives: contactData.relatives }}
+                />
               </Grid>
 
               <Grid item xs={5}>
@@ -415,11 +394,11 @@ export default function ContactDetailCard(props) {
               </Grid>
               <Grid item xs={7}>
                 <FieldContent
-                  name="linkedln"
+                  onlyChildren
                   id={contactData._id}
-                  show={contactData.linkedln ? contactData.linkedln : "none"}
+                  content={{ linkedln: contactData.linkedln }}
                 >
-                  <a href={`https://${contactData.linkedln}`}>
+                  <a href={`https://:${contactData.linkedln}`} target="_blank">
                     {contactData.linkedln}
                   </a>
                 </FieldContent>
@@ -430,11 +409,11 @@ export default function ContactDetailCard(props) {
               </Grid>
               <Grid item xs={7}>
                 <FieldContent
-                  name="facebook"
+                  onlyChildren
                   id={contactData._id}
-                  show={contactData.facebook ? contactData.facebook : "none"}
+                  content={{ facebook: contactData.facebook }}
                 >
-                  <a href={`https://${contactData.facebook}`}>
+                  <a href={`https://:${contactData.facebook}`} target="_blank">
                     {contactData.facebook}
                   </a>
                 </FieldContent>
@@ -445,11 +424,11 @@ export default function ContactDetailCard(props) {
               </Grid>
               <Grid item xs={7}>
                 <FieldContent
-                  name="twitter"
+                  onlyChildren
                   id={contactData._id}
-                  show={contactData.twitter ? contactData.twitter : "none"}
+                  content={{ twitter: contactData.twitter }}
                 >
-                  <a href={`https://${contactData.twitter}`}>
+                  <a href={`https://:${contactData.twitter}`} target="_blank">
                     {contactData.twitter}
                   </a>
                 </FieldContent>
@@ -459,9 +438,10 @@ export default function ContactDetailCard(props) {
                 <p className="dataLabels">Lead Source</p>
               </Grid>
               <Grid item xs={7}>
-                <FieldContent name="leadSource" id={contactData._id}>
-                  {contactData.leadSource}
-                </FieldContent>
+                <FieldContent
+                  id={contactData._id}
+                  content={{ leadSource: contactData.leadSource }}
+                />
               </Grid>
 
               <Grid item xs={5}>
