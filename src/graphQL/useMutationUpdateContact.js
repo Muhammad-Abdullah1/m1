@@ -18,9 +18,15 @@ export const UPDATECONTACT = gql`
         mobilePhone
         homePhone
         primaryEmail
+        owners
         lastUpdateBy {
           name
         }
+        lastUpdateAt
+        createBy {
+          name
+        }
+        createAt
         address1Alt
         address2Alt
         cityAlt
@@ -34,6 +40,8 @@ export const UPDATECONTACT = gql`
         facebook
         twitter
         leadSource
+        companyName
+        jobTitle
       }
     }
   }
