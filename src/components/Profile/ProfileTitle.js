@@ -4,9 +4,8 @@ import { makeStyles } from "@material-ui/core/styles";
 import Typography from "@material-ui/core/Typography";
 import CloseIcon from "@material-ui/icons/Close";
 import React, { useContext } from "react";
-import { ProfileContext } from "./ProfileContext";
-import { NavigationContext } from "../Navigation/NavigationContext";
 import { useHistory } from "react-router-dom";
+import { NavigationContext } from "../Navigation/NavigationContext";
 
 
 const useStyles = makeStyles((theme) => ({
@@ -25,11 +24,9 @@ const useStyles = makeStyles((theme) => ({
 const ProfileTitle = (props) => {
   const history = useHistory();
   const classes = useStyles();
-  const [stateProfile, setStateProfile] = useContext(ProfileContext);
   const [stateNav, setStateNav] = useContext(NavigationContext);
 
   const handleClose = () => {
-    // console.log(history)
     setStateNav({ ...stateNav, isProfileOpen: false });
     history.goBack()
   };
