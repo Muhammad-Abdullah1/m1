@@ -585,7 +585,7 @@ const MapContext = createContext([{}, () => {}]);
 const MapContextProvider = (props) => {
   const [stateApp] = useContext(AppContext);
 
-  const [stateMap, setStateMap] = useState({
+  const [stateApp, setStateApp] = useState({
     selectedWellId: null,
     selectedWellApi: null,
     selectedWell: null,
@@ -612,8 +612,8 @@ const MapContextProvider = (props) => {
   });
 
   useEffect(() => {
-    const currentIndex = stateMap.checkedUserDefinedLayers.indexOf(5);
-    const newChecked = [...stateMap.checkedUserDefinedLayers];
+    const currentIndex = stateApp.checkedUserDefinedLayers.indexOf(5);
+    const newChecked = [...stateApp.checkedUserDefinedLayers];
 
     if (currentIndex === -1 && stateApp.wellListFromSearch) {
       newChecked.push(5);
@@ -623,15 +623,15 @@ const MapContextProvider = (props) => {
       newChecked.splice(currentIndex, 1);
     }
 
-    setStateMap((stateMap) => ({
-      ...stateMap,
+    setStateApp((stateApp) => ({
+      ...stateApp,
       wellListFromSearch: stateApp.wellListFromSearch,
       checkedUserDefinedLayers: newChecked,
     }));
   }, [stateApp.wellListFromSearch]);
 
   return (
-    <MapContext.Provider value={[stateMap, setStateMap]}>
+    <MapContext.Provider value={[stateApp, setStateApp]}>
       {props.children}
     </MapContext.Provider>
   );
