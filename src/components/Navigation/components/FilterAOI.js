@@ -25,9 +25,10 @@ export default () => {
     };
 
     const layerData = groupBy(stateApp.customLayers, "layer")['interest'];
-    
-    setAOIData(layerData);
-    setAOINameList(layerData.map(layer => layer.name));
+    if (layerData && layerData.length > 0) {
+      setAOIData(layerData);
+      setAOINameList(layerData.map(layer => layer.name));
+    }    
   }, [stateApp.customLayers]);
 
   const handleAOIChange = (value) => {
@@ -47,26 +48,30 @@ export default () => {
     setStateNav((stateNav) => ({ ...stateNav, filterAOI: filter }));
   };
 
-  return (
-    <Autocomplete
-      defaultValue={aoiName}
-      onChange={(event, newValue) => {
-        handleAOIChange(newValue);
-      }}
-      multiple
-      ChipProps={{ color: "secondary" }}
-      options={aoiNameList}
-      renderInput={(params) => (
-        <TextField
-          {...params}
-          variant="outlined"
-          label="Area of Interest"
-          placeholder=""
-          fullWidth
-        />
-      )}
-      disableListWrap
-      id="virtualize-aoi"
-    />
-  );
+  if (aoiNameList.length > 0) {
+    return (
+      <Autocomplete
+        defaultValue={aoiName}
+        onChange={(event, newValue) => {
+          handleAOIChange(newValue);
+        }}
+        multiple
+        ChipProps={{ color: "secondary" }}
+        options={aoiNameList}
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            variant="outlined"
+            label="Area of Interest"
+            placeholder=""
+            fullWidth
+          />
+        )}
+        disableListWrap
+        id="virtualize-aoi"
+      />
+    );
+  }
+
+  return null;
 }
