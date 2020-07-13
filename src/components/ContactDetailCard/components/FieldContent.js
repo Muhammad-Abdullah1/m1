@@ -95,7 +95,9 @@ function PencilEditIcon({
               onClick={() => {
                 handleUpdating();
               }}
-            >{" "}</Button>
+            >
+              {" "}
+            </Button>
             <Button
               variant="contained"
               size="small"
@@ -105,7 +107,9 @@ function PencilEditIcon({
               onClick={() => {
                 setAnchorEl(null);
               }}
-            >{" "}</Button>
+            >
+              {" "}
+            </Button>
           </Grid>
 
           {content.map((textF, i) => (
@@ -115,7 +119,7 @@ function PencilEditIcon({
           ))}
         </Grid>
       </EditionPopover>
-      <Tooltip title={"Edit"}>
+      <Tooltip title={"Edit"} placement="top">
         <IconButton
           size="small"
           onClick={(e) => {
