@@ -71,21 +71,19 @@ export default function TransactDialog(props) {
     fetchPolicy: "cache-and-network",
   });
 
-  const [contact, setContact] = useState(
-    cData?.contact?.contact
-      ? { name: cData.contact.contact.name, _id: cData.contact.contact._id }
-      : {}
-  );
+  const [contact, setContact] = useState({});
 
   useEffect(() => {
-    setContact(
-      cData?.contact?.contact
-        ? { name: cData.contact.contact.name, _id: cData.contact.contact._id }
-        : {}
-    );
+    if (cData?.contact) {
+      setContact(
+        cData?.contact
+          ? { name: cData.contact.name, _id: cData.contact._id }
+          : {}
+      );
+    }
   }, [cData]);
 
-  let [transactData, setTransactData] = useState();
+  let [transactData, setTransactData] = useState(props.transactData ? {...props.transactData} : null);
 
   useEffect(() => {
     console.log("TDATAAAAAAAAA : ", tdata?.transactionData?.allData);
@@ -142,11 +140,10 @@ export default function TransactDialog(props) {
     const laneId = stateApp.activeDeal?.laneId;
 
     if (transactData && cardId && laneId && stateApp.dealDialog) {
-      const lane = transactData.lanes.find((lane) => lane.id === laneId);
-      console.log("LANE SETTING: ", lane);
+      // best for transact page, auto-fills card with contact details
+      const lane = transactData.lanes.find((lane) => lane.id === laneId); // selecting lane
       if (!lane || !lane.cards) return;
-      const card = lane.cards.find((card) => card.id === cardId);
-      console.log("CARD SETTING: ", card);
+      const card = lane.cards.find((card) => card.id === cardId); // selecting card
       if (!card) return;
 
       setTitle(card.title ? card.title : "");
@@ -154,11 +151,16 @@ export default function TransactDialog(props) {
       setDescription(card.description ? card.description : "");
       setStage(card.laneId ? card.laneId : "lane1");
       if (card.contactId) {
-        console.log("SETTING CONTACT: ", card.title);
-        setContact({ name: card.contactName, _id: card.contactId });
+        setContact({ name: card.contactName, _id: card.contactId }); // setting contact
       }
     } else if (props.contact) {
       setContact({ name: props.contact.name, _id: props.contact._id });
+    } else if (props.contactId) {
+      getContact({
+        variables: {
+          contactId: props.contactId,
+        },
+      });
     }
   }, [transactData, stateApp.activeDeal, props.contact, stateApp.dealDialog]);
 
@@ -182,7 +184,6 @@ export default function TransactDialog(props) {
   };
 
   const handleCloseContactDialog = () => {
-    console.log("Handle close dialog");
     setOpenContactDialog(false);
   };
 
