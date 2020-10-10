@@ -200,7 +200,7 @@ export default function FilterTVD() {
 
       <Grid item sm={12}>
         <div className={classes.divBordersMinMax}>
-          <FormLabel className={classes.inputLabel}>TVD</FormLabel>
+          <FormLabel className={classes.inputLabel}>TVD [ft.]</FormLabel>
           <div className={classes.floatRight}>
             <NumberFormat
               id="TVDMin"
