@@ -181,12 +181,7 @@ export default function FilterOwnerCount() {
     }
   };
 
-  // const toggleNoOwners = () => {
-  //   setNoOwners((noOwners) => !noOwners);
-  // };
-
   const toggleOwners = () => {
-    // setOwners((owners) => !owners);
     if (stateNav.filterHasOwnerCount)
       setStateNav((stateNav) => ({
         ...stateNav,
@@ -199,58 +194,8 @@ export default function FilterOwnerCount() {
       }));
   };
 
-  // useEffect(() => {
-  //   let filter;
-  //   if (noOwners) {
-  //     filter = ["any", ["==", ["get", "hasOwner"], false]];
-  //   } else {
-  //     filter = null;
-  //   }
-  //   setStateNav((stateNav) => ({
-  //     ...stateNav,
-  //     filterNoOwnerCount: filter,
-  //   }));
-  // }, [noOwners, setStateNav]);
-
-  // useEffect(() => {
-  //   let filter;
-  //   if (owners) {
-  //     filter = ["any", ["==", ["get", "hasOwner"], true]];
-  //   } else {
-  //     filter = null;
-  //   }
-  //   setStateNav((stateNav) => ({
-  //     ...stateNav,
-  //     filterHasOwnerCount: filter,
-  //   }));
-  // }, [noOwners, owners, setStateNav]);
-
-  // useEffect(() => {
-  //   if (stateNav.filterHasOwnerCount && stateNav.filterHasOwnerCount.length > 1) {
-  //     setOwners(true);
-  //   }
-  // }, [stateNav.filterHasOwnerCount]);
-
   return (
     <React.Fragment>
-      {/* TEMPORARY COMMENT OUT 
-      FEATURE WORKS AND HELPS WITH M1 LOCAL DEBUGGING
-      <div className={classes.noOwners}>
-        <Typography
-          className={classes.inputLabel}
-          htmlFor="select-multiple-chip1"
-        >
-          Wells With Owners
-        </Typography>
-        <Switch
-          className={classes.noOwnersToggle}
-          checked={owners}
-          onChange={toggleOwners}
-          color="primary"
-          name="checked"
-          inputProps={{ 'aria-label': 'primary checkbox' }}
-        />
-      </div> */}
 
       <Grid item sm={12}>
         <div className={classes.divBordersMinMax}>
