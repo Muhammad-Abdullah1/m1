@@ -18,6 +18,8 @@ import { deepEqualObjects, setStateIfDeepEqual } from "components/Shared/functio
 import TableHeader from 'components/Table/constants/track-owners-header-schema.js'
 import { handleTagColumn } from "../helpers";
 
+// Utilities
+import isEmpty from "lodash/isEmpty";
 
 const useStyles = makeStyles((theme) => ({
     container: {
@@ -114,16 +116,16 @@ function ShapeGridTaxOwnersTable(props) {
                     first: tableState.rowsPerPage,
                     after: null,
                 },
-                sort: tableState.activeColumn
-                    ? {
-                        field: tableState.columns[tableState.activeColumn]?.name,
+                ...(!isEmpty(tableState.sortOrder)) && {
+                    sort:
+                    {
+                        field: tableState.columns.find(el => el.name === tableState.sortOrder?.name)?.name,
                         order:
-                            tableState.columns[tableState.activeColumn]
-                                ?.sortDirection === "asc"
+                            tableState.sortOrder?.direction === "asc"
                                 ? 1
                                 : -1,
                     }
-                    : [],
+                },
 
                 filters: {},
             },
@@ -149,11 +151,11 @@ function ShapeGridTaxOwnersTable(props) {
                             ...pageVariables.variables.pagination,
                             before:
                                 props.rows && tableState.page < meta.pageInd
-                                    ? props.rows[0]?._id
+                                    ? props.rows[0]?.cursor
                                     : null,
                             after:
                                 props.rows && tableState.page > meta.pageInd
-                                    ? props.rows[props.rows.length - 1]?._id
+                                    ? props.rows[props.rows.length - 1]?.cursor
                                     : null,
                         },
                     },
