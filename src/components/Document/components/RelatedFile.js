@@ -301,18 +301,18 @@ export default function RelatedFile(props) {
           fileId: fileId || newDocument.fileId,
         },
       },
-      refetchQueries: ["getAllFiles"],
+      refetchQueries: ["getParcelFiles"],
       awaitRefetchQueries: true,
     }).then(() => {
       if (props.relatedObjectId && props.relatedObjectType) {
         addExistingDocument()
       } else {
-        props.getAllFiles({
-          variables: {
-            relatedObjectId: props.relatedObjectId,
-            relatedObjectType: props.relatedObjectType,
-          },
-        });
+        // props.getAllFiles({
+        //   variables: {
+        //     relatedObjectId: props.relatedObjectId,
+        //     relatedObjectType: props.relatedObjectType,
+        //   },
+        // });
         props.setShowDocumentSlider(false);
         setNameAutValueParty1({ name: "", _id: null });
         setNameAutValueParty2({ name: "", _id: null });
