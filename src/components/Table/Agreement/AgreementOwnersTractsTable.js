@@ -1,16 +1,15 @@
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 // context
 
-import { Container, Button, Dialog, Tooltip, IconButton } from "@material-ui/core";
-import DeleteIcon from "@material-ui/icons/Delete";
+import { Container, Dialog, } from "@material-ui/core";
 import Table from "components/Shared/M1nTable/components/Table";
-import TableHOC from "components/Table/TableHOC";
+import TableESHOC from "components/Table/TableESHOC";
 
 // QUERIES 
-import { useLazyQuery, useMutation } from "@apollo/client";
-import { UPDATE_SHAPE_TRACTS } from "graphQL/useMutationUpdateShapeTracts";
+import { useMutation } from "@apollo/client";
+import { UPDATE_SHAPE_OWNERS } from "graphQL/useMutationUpdateShapeOwners";
 
-import { setStateIfDeepEqual, deepEqualObjects, copy } from "components/Shared/functions";
+import { deepEqualObjects, copy } from "components/Shared/functions";
 import DeleteConfirmationDialogContent from "components/Shared/M1nTable/components/SubComponents/DeleteConfirmationDialogContent";
 
 // Header Schemas 
@@ -19,189 +18,54 @@ import TableHeader from 'components/Table/constants/unit-owners-tracts-header-sc
 // Utilities
 import { usetableStyles } from "../Styles";
 import AddAgreementOwnerAndTractDialog from "components/Shared/M1nTable/components/SubComponents/AddAgreementOwnerAndTractDialog";
-import { GET_ES_PAGINATED_LIST } from "graphQL/useQueryESPaginatedList";
-import { GET_ES_FILTER_LIST } from "graphQL/useQueryESFilterList";
-import { AutoCompleteFilter } from "../AutoCompleteFilter";
-
-
 
 function AgreementOwnersTractsTable(props) {
   const classes = usetableStyles();
-  const [addToTable, setAddToTable] = useState(false)
-  const [openDialog, setOpenDialog] = useState(null);
 
-  // function states 
-  const [columns, Columns] = useState([]);
-  const [selectedRow, selectRow] = useState();
-  const [selectedRows, setSelectedRows] = useState([]);
-
-  const setColumns = (newState) => { setStateIfDeepEqual(Columns, newState); };
-
-  // queries 
-
-  const [getESPaginatedList, { data: elasticData }] = useLazyQuery(GET_ES_PAGINATED_LIST, {
-    fetchPolicy: "no-cache", onCompleted: () => {
-      props.setLoading(false);
-    }
-  });
-
-  const [updateShapeTract] = useMutation(UPDATE_SHAPE_TRACTS, {
+  const [updateShapeOwners] = useMutation(UPDATE_SHAPE_OWNERS, {
     onCompleted: () => {
       props.setLoading(false);
-      setSelectedRows([])
+      props.setSelectedRows([])
     },
+
     onError: (err) => { },
-    refetchQueries: ["getESPaginatedList", "getESFilterList"],
-    awaitRefetchQueries: true
+    refetchQueries: ["getESPaginatedList", "getESFilterList"], awaitRefetchQueries: true
   });
 
-  const tableData = elasticData?.getESPaginatedList
-
-  const startPaginationAt = 25
-  const extendSearchQuery = `shape._id:${props.customLayer._id}`
-  const esIndex = 'shapeowners_flat'
-
-  ////////////Contact Wells begin///////////////////////////////////////////////
-  useEffect(() => {
-    getESPaginatedList({
-      variables: {
-        esIndex,
-        pagination: {
-          first: startPaginationAt,
-          keep_alive: "1micros"
-        },
-        search: `shape._id:${props.customLayer._id}`
-      }
-    });
-  }, [props.parent]);
-
-  useEffect(() => {
-    if (tableData?.hits?.length > 0) {
-      const objectsIdsArray = tableData?.hits?.map((hit) => hit._id);
-      props.initializeGenericData(objectsIdsArray, ['comments', 'tags']);
+  const formatColumns = (headers, hits) => {
+    const isStateTx = !!hits.find((hit) => hit.state === 'TX')
+    if (isStateTx) {
+      headers[4] = { ...headers[4], name: 'survey', label: 'Survey', esKey: 'tract.survey.keyword' }
+      headers[5] = { ...headers[5], name: 'block', label: 'Block', esKey: 'tract.block.keyword' }
+      headers[6] = { ...headers[6], name: 'abstract', label: 'Abstract', esKey: 'tract.abstract.keyword' }
+      headers[7] = { ...headers[7], name: 'section', label: 'Section', esKey: 'tract.section.keyword' }
     }
-  }, [tableData]);
-
-  useEffect(() => {
-    if (tableData?.hits?.length > 0) {
-      let hits = tableData?.hits
-      const isStateTx = !!hits.find((hit) => hit.state === 'TX')
-
-      props.setRows(hits);
-      let headers = copy(TableHeader)
-
-      if (isStateTx) {
-        headers.forEach((header) => {
-          if (header.name === 'meridian') { header.name = 'survey'; header.label = 'Survey'; header.esKey = 'tract.survey.keyword' }
-          else if (header.name === 'township') { header.name = 'block'; header.label = 'Block'; header.esKey = 'tract.block.keyword' }
-          else if (header.name === 'section') { header.name = 'abstract'; header.label = 'Abstract'; header.esKey = 'tract.abstract.keyword' }
-          else if (header.name === 'range') { header.name = 'section'; header.label = 'Section'; header.esKey = 'tract.section.keyword' }
-        })
-      }
-
-      headers.forEach((column) => {
-        if (column?.options?.filter) {
-          column.options = {
-            ...column.options,
-            filter: true,
-            filterType: 'custom',
-            filterOptions: {
-              display: (filterList, onChange, index, column) => {
-                column.filterKey = headers.find(el => el.name === column.name)?.esKey;
-                return (
-                  <AutoCompleteFilter filterList={filterList} column={column} index={index} onChange={onChange}
-                    extendSearchQuery={extendSearchQuery} query={GET_ES_FILTER_LIST} esIndex={esIndex} />
-                );
-              }
-            }
-          }
-        }
-      })
-
-      setColumns(headers);
-      props.setLoading(false);
-    }
-    else if (tableData?.hits?.length === 0) {
-      props.setRows([]);
-      props.setLoading(false);
-    }
-  }, [tableData, props.dependencyUpdate]);
-
-
-  ////////////Contact Wells end///////////////////////////////////////////////
-
-  const onTableChange = (action, tableState, rows, meta) => {
-    tableState.esIndex = esIndex
-    const tableActions = props.initializeTableActions(tableState, meta, tableData, columns, getESPaginatedList)
-    switch (action) {
-      case "search":
-      case "sort":
-      case "filterChange":
-      case "resetFilters":
-      case "changeRowsPerPage":
-        tableActions.extendSearchQuery(extendSearchQuery);
-        tableActions.genericESAction();
-        break;
-      case "rowSelectionChange":
-        setSelectedRows(tableState.selectedRows.data)
-        break;
-      case "changePage":
-        tableActions.extendSearchQuery(extendSearchQuery);
-        tableActions.changeESPage();
-        break;
-      default:
-    }
-  }
-
-  const count = tableData?.total || 0
-  const options = {
-    rowsPerPageOptions: [10, 25, 50, 100],
-    count: count,
-    serverSide: true,
-    searchable: true,
-    rowsSelected: selectedRows.map((sR => sR.dataIndex)),
-    filter: true,
-    customToolbar: () => {
-
-      return <div style={{ display: "inline", "float": "left", marginRight: "15px", marginTop: "5px" }}>
-        <Button
-          color="secondary"
-          className={classes.multiSelectionTopBarButtons}
-          onClick={() => { setAddToTable(true); selectRow(null) }}
-        >
-          + ADD Tract To {props.shapeType?.toUpperCase()}
-        </Button>
-      </div>
-    },
-    customToolbarSelect: ({ data }) => {
-
-      return <div style={{ height: "48px", display: "flex" }}>
-        <div style={{ marginTop: "6px", height: "35px", display: "flex", }}>
-          <Tooltip title={"Delete"}>
-            <IconButton size="medium" style={{ margin: "0 5px" }} aria-label="delete" onClick={(e) => { setOpenDialog("delete"); }}>
-              <DeleteIcon />
-            </IconButton>
-          </Tooltip>
-        </div>
-      </div>
-    },
-    onRowClick: (rowData, { dataIndex, rowIndex }) => {
-      setAddToTable(true)
-      selectRow({ ...props.rows[dataIndex] })
-    }
+    return headers
   }
 
   const deleteFunc = (ids) => {
     if (ids.length > 0) {
       props.setLoading(true);
-      updateShapeTract({
+      updateShapeOwners({
         variables: {
-          shapeTracts: ids.map((_id) => ({ _id, isDeleted: true })),
+          shapeOwners: ids.map((_id) => ({ _id, isDeleted: true })),
         }
       });
     }
   }
 
+  useEffect(() => {
+    props.setTableMeta({
+      shapeType: props.shapeType,
+      addableName: "Tract",
+      extendSearchQuery: `shape._id:${props.customLayer._id}`,
+      TableHeader: copy(TableHeader),
+      esIndex: 'shapeowners_flat',
+      startPaginationAt: 25,
+
+      formatColumns,
+    })
+  }, []);
 
   return (
     <Container
@@ -210,32 +74,32 @@ function AgreementOwnersTractsTable(props) {
       id={props.id ? props.id : props.parent}
     >
 
-      {addToTable && <AddAgreementOwnerAndTractDialog
-        open={addToTable}
+      {props.addToTable && <AddAgreementOwnerAndTractDialog
+        open={props.addToTable}
         width="450px"
         shapeId={props.customLayer._id}
         shapeType={props.shapeType}
-        seletedOwner={selectedRow}
+        seletedOwner={props.clickedRow}
         onClose={() =>
-          setAddToTable(false)
+          props.setAddToTable(false)
         }
       />}
 
-      <Dialog open={openDialog ? true : false} onClose={() => setOpenDialog(null)} fullWidth={true} maxWidth={"sm"}>
+      <Dialog open={props.openDialog ? true : false} onClose={() => props.setOpenDialog(null)} fullWidth={true} maxWidth={"sm"}>
         {
-          openDialog === "delete" && <DeleteConfirmationDialogContent
-            header="Delete Tracts(s)"
-            onClose={() => setOpenDialog(null)}
+          props.openDialog === "delete" && <DeleteConfirmationDialogContent
+            header={`Delete Tract(s)`}
+            onClose={() => props.setOpenDialog(null)}
             deleteFunc={deleteFunc}
-            m1nSelectedRowsIds={selectedRows.map((sR => props.rows[sR.dataIndex]._id))}
-            setM1nSelectedRowsIndexes={setSelectedRows}
+            m1nSelectedRowsIds={props.selectedRows.map((sR => props.rows[sR.dataIndex]._id))}
+            setM1nSelectedRowsIndexes={props.setSelectedRows}
           >
-            {`Do you want to permanently delete the tracts${selectedRows &&
-              selectedRows.length > 1 &&
-              selectedRows.length > 1
+            {`Do you want to delete the selected tract${props.selectedRows &&
+              props.selectedRows.length > 1 &&
+              props.selectedRows.length > 1
               ? "s"
               : ""
-              } from  this Unit?`}
+              } from  this ${props.shapeType}?`}
           </DeleteConfirmationDialogContent>
         }
       </Dialog>
@@ -244,7 +108,7 @@ function AgreementOwnersTractsTable(props) {
       <Table
         style={{ backgroundColor: "#fff" }}
         header={props.header}
-        columns={columns}
+        columns={props.columns}
         rows={props.rows}
         total={false}
         loading={props.loading}
@@ -253,8 +117,8 @@ function AgreementOwnersTractsTable(props) {
         dense={props.dense ? props.dense : undefined}
         orderByTracks={false}
         startPaginationAt={null}
-        onTableChange={onTableChange}
-        options={options}
+        onTableChange={props.onTableChange}
+        options={props.options}
         parent={props.parent}
         setColumnsBase={[]}
       />
@@ -262,4 +126,4 @@ function AgreementOwnersTractsTable(props) {
   );
 }
 
-export default React.memo(TableHOC(AgreementOwnersTractsTable), deepEqualObjects);
+export default React.memo(TableESHOC(AgreementOwnersTractsTable), deepEqualObjects);
