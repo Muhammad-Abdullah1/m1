@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useContext } from "react";
 import { useHistory } from "react-router-dom";
+import { get } from "lodash";
 import { Grid, ListItemText, makeStyles, Divider, List, ListItem, Typography, Tooltip, InputBase } from "@material-ui/core";
 import SearchIcon from "@material-ui/icons/Search";
 import Link from "@material-ui/core/Link";
@@ -17,11 +18,11 @@ import { DocumentContextProvider, DocumentContext } from "components/Document/Do
 import WellSearchApiFieldES from "components/Shared/Forms/Fields/WellSearchApiFieldES";
 
 // Hooks
-import { useMutation } from "@apollo/client";
+import { useMutation, useLazyQuery } from "@apollo/client";
 
+import { GET_WELL_DESCRIPTORS } from "graphQL/useQueryWellDescriptors";
 // Mutations
-import { DELETEWELLFROMFILEDESCRIPTOR } from "graphQL/useMutationDeleteWellFromFileDescriptor";
-import { ADD_WELL_TO_FILE_DESCRIPTOR } from "graphQL/useMutationAddWellToFileDescriptor";
+import { DELETE_WELL_DESCRIPTOR, UPSERT_WELL_DESCRIPTOR } from "graphQL/useMutationWellDescriptor";
 
 const useStyles = makeStyles((theme) => ({
   rootPadding: {
@@ -109,7 +110,7 @@ const useStyles = makeStyles((theme) => ({
   },
 }));
 
-const AssociatedWellsList = ({ title }) => {
+const AssociatedWellsList = ({ title, fetchAssociatedWells, relatedObject, descriptorObject, relatedObjectType }) => {
   // Initials
   let history = useHistory();
   const classes = useStyles();
@@ -119,43 +120,41 @@ const AssociatedWellsList = ({ title }) => {
   const [isSearchActive, setSearchState] = useState(false);
   const [addWell, setAddWell] = useState(false);
   const [deletedRow, setDeletedRow] = useState("");
+  const [wells, setWells] = useState([]);
   const [stateApp, setStateApp] = useContext(AppContext);
 
-  const { getWellsFromDocument, wells, wellsFromDocument, getWellsLoading, setWells } = React.useContext(DocumentContext);
+  // const { getWellsFromDocument, wells, wellsFromDocument, getWellsLoading, setWells } = React.useContext(DocumentContext);
+  const [getWellsDescriptors, { data: associatedWells, loading: getWellsLoading }] = useLazyQuery(GET_WELL_DESCRIPTORS);
 
   // Mutattions
-  const [deleteWellFromDescriptor, { loading: deleteWellLoading }] = useMutation(DELETEWELLFROMFILEDESCRIPTOR, {
-    onCompleted: () =>
-      getWellsFromDocument({
-        variables: {
-          descriptorObject: stateApp.selectedDocument._id,
-        },
-      }),
-  });
+  const [deleteWellDescriptor] = useMutation(DELETE_WELL_DESCRIPTOR);
+  const [upsertWellDescriptor, { loading: upsertWellLoading }] = useMutation(UPSERT_WELL_DESCRIPTOR);
 
-  const [addWellToFileDescriptor, { loading: addWellLoading }] = useMutation(ADD_WELL_TO_FILE_DESCRIPTOR, {
-    onCompleted: () =>
-      getWellsFromDocument({
-        variables: {
-          descriptorObject: stateApp.selectedDocument._id,
-        },
-      }),
-  });
+  useEffect(() => {
+    const wells = get(associatedWells, "getWellsDescriptors.wellDescriptors");
+    if (wells) {
+      setWells(wells);
+    }
+  }, [associatedWells]);
 
   // Fetching wells from descriptor
   useEffect(() => {
-    getWellsFromDocument({
+    getWellsDescriptors({
       variables: {
-        descriptorObject: stateApp.selectedDocument._id,
+        relatedObject,
       },
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // delete well from File Descriptor
-  const deleteWell = async (wellId) => {
-    await deleteWellFromDescriptor({
-      variables: { descriptorId: stateApp?.selectedDocument?._id, wellGlobalId: wellId },
+  const deleteWell = async (well) => {
+    deleteWellDescriptor({
+      variables: {
+        descriptorObject: well._id,
+        relatedObject,
+      },
+      refetchQueries: ["getWellsDescriptors"],
     });
   };
 
@@ -166,8 +165,13 @@ const AssociatedWellsList = ({ title }) => {
       createdBy: stateApp?.user?._id,
     };
     setAddWell(false);
-    await addWellToFileDescriptor({
-      variables: { descriptorId: stateApp?.selectedDocument?._id, wellData: wellData },
+    upsertWellDescriptor({
+      variables: {
+        well: wellData,
+        relatedObject,
+        relatedObjectType,
+      },
+      refetchQueries: ["getWellsDescriptors"],
     });
   };
 
@@ -182,11 +186,11 @@ const AssociatedWellsList = ({ title }) => {
     setSearch(value);
     let existingWells = wells;
     if (value !== "") {
-      const searchedWells = existingWells.filter((well) => well.wellName.toLowerCase().includes(value));
+      const searchedWells = existingWells.filter((well) => well?.descriptorObject.wellName.toLowerCase().includes(value));
       setWells(searchedWells);
     } else {
-      const wellDescriptor = wellsFromDocument?.getWellDescriptors[0];
-      setWells(wellDescriptor?.wells);
+      const wells = get(associatedWells, "getWellsDescriptors.wellDescriptors");
+      setWells(wells);
     }
   };
   return (
@@ -254,7 +258,7 @@ const AssociatedWellsList = ({ title }) => {
       </Grid>
       <Divider />
       <div className={classes.list}>
-        {(getWellsLoading === true || addWellLoading === true) && (
+        {(getWellsLoading || upsertWellLoading) && (
           <Grid container className={classes.actionGrid}>
             <Grid item xs={12}>
               <div style={{ display: "flex", justifyContent: "center" }}>
@@ -269,11 +273,11 @@ const AssociatedWellsList = ({ title }) => {
             wells.map((well, index) => (
               <div style={{ padding: "0px 0px 0px" }}>
                 <ListItem key={index}>
-                  <Link className={classes.wellLink} color="primary" onClick={() => goToWell(well)}>
-                    {well.wellName}
+                  <Link className={classes.wellLink} color="primary" onClick={() => goToWell(well.descriptorObject)}>
+                    {well.descriptorObject.wellName}
                   </Link>
 
-                  {deleteWellLoading && deletedRow === well.id ? (
+                  {deletedRow === well.descriptorObject._id ? (
                     <ListItemSecondaryAction>
                       <IconButton edge="end" aria-label="delete">
                         <CircularProgress size="20px" />
@@ -282,8 +286,8 @@ const AssociatedWellsList = ({ title }) => {
                   ) : (
                     <ListItemSecondaryAction
                       onClick={() => {
-                        setDeletedRow(well.id);
-                        deleteWell(well.id);
+                        setDeletedRow(well.descriptorObject._id);
+                        deleteWell(well.descriptorObject);
                       }}
                     >
                       <IconButton edge="end" aria-label="delete" className={classes.deleteIcon}>
@@ -292,7 +296,7 @@ const AssociatedWellsList = ({ title }) => {
                     </ListItemSecondaryAction>
                   )}
                 </ListItem>
-                <p className={classes.secondaryText}>{well?.apiNumber}</p>
+                <p className={classes.secondaryText}>{well.descriptorObject?.apiNumber}</p>
                 <Divider />
               </div>
             ))
@@ -312,10 +316,10 @@ const AssociatedWellsList = ({ title }) => {
   );
 };
 
-export default function AssociatedWellsProvider({ title }) {
+export default function AssociatedWellsProvider(props) {
   return (
     <DocumentContextProvider>
-      <AssociatedWellsList title={title} />
+      <AssociatedWellsList {...props} />
     </DocumentContextProvider>
   );
 }
