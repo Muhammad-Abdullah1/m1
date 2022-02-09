@@ -2,10 +2,11 @@ import React, { useState, useContext } from "react";
 import { AppContext } from "AppContext";
 import { makeStyles } from "@material-ui/styles";
 import RevenuePropertiesTable from "components/Table/Revenue/RevenuePropertiesTable";
+import ReportGroupHeader from "components/Shared/ReportGroupHeader";
 // actions
-import ReportGroupHeader from './ReportGroupHeader'
 
 const useStyles = makeStyles((theme) => ({
+  root: { paddingTop: '100px' },
   propertyTableContainer: {
     paddingTop: theme.spacing(2),
     paddingBottom: theme.spacing(2),
@@ -28,8 +29,8 @@ export default function ReportingGroups() {
   const [esFilters, setESFilters] = useState([]);
 
   return (
-    <>
-      <ReportGroupHeader esFilters={esFilters} setESFilters={setESFilters} setFilterToggle={setFilterToggle} />
+    <div className={classes.root}>
+      <ReportGroupHeader type='Properties' esFilters={esFilters} setESFilters={setESFilters} setFilterToggle={setFilterToggle} />
 
       <div className={classes.propertyTableContainer}>
         <RevenuePropertiesTable
@@ -46,6 +47,6 @@ export default function ReportingGroups() {
           revenueSearchQuery={stateApp.revenueSearchQuery}
         />
       </div>
-    </>
+    </div>
   );
 }
