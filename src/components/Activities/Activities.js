@@ -119,7 +119,7 @@ const getFilterCondition = (e, activityFilterByType, activityFilterByTime, activ
 const Activities = () => {
   const classes = useStyles();
   let history = useHistory();
-  const [getAllActivities, { data: activitiesData, loading: activitiesLoading, error: activitiesError }] = useLazyQuery(GETALLACTIVITIES, {
+  const [getAllActivities, { data: activitiesData, loading: activitiesLoading }] = useLazyQuery(GETALLACTIVITIES, {
     fetchPolicy: `network-only`,
   });
   const [getAllMongoUsers, { data: userLists }] = useLazyQuery(GETMONGOUSERS, {
@@ -137,7 +137,11 @@ const Activities = () => {
   const [selectedActivity, setSelectedActivity] = useState(null);
 
   useEffect(() => {
-    getAllActivities();
+    getAllActivities({
+      variables: {
+        category: "activity"
+      }
+    });
   }, []);
 
   useEffect(() => {
