@@ -94,7 +94,7 @@ export default function AcccessibleTable({ monthsInterval }) {
                 </TableRow>
               </TableHead>
               <TableBody>
-                <TableRow key="side-headers" className={classes.highlightedRows}>
+                <TableRow className={classes.highlightedRows}>
                   <TableCell scope="row" className={classes.leftCells}>
                     Gross Revenue
                   </TableCell>
@@ -102,7 +102,7 @@ export default function AcccessibleTable({ monthsInterval }) {
                     3,000
                   </TableCell>
                 </TableRow>
-                <TableRow key="side-headers">
+                <TableRow>
                   <TableCell scope="row" className={classes.leftCells}>
                     Adjustments
                   </TableCell>
@@ -110,7 +110,7 @@ export default function AcccessibleTable({ monthsInterval }) {
                     900,000,00
                   </TableCell>
                 </TableRow>
-                <TableRow key="side-headers" className={classes.highlightedRows}>
+                <TableRow className={classes.highlightedRows}>
                   <TableCell scope="row" className={classes.leftCells}>
                     Net Revenue
                   </TableCell>
@@ -118,7 +118,7 @@ export default function AcccessibleTable({ monthsInterval }) {
                     2,000,000
                   </TableCell>
                 </TableRow>
-                <TableRow key="side-headers">
+                <TableRow>
                   <TableCell scope="row" className={classes.leftCells}>
                     Lease Payments
                   </TableCell>
@@ -126,7 +126,7 @@ export default function AcccessibleTable({ monthsInterval }) {
                     44,000,000
                   </TableCell>
                 </TableRow>
-                <TableRow key="side-headers" className={classes.highlightedRows}>
+                <TableRow className={classes.highlightedRows}>
                   <TableCell scope="row" className={classes.leftCells}>
                     Other
                   </TableCell>
@@ -134,7 +134,7 @@ export default function AcccessibleTable({ monthsInterval }) {
                     13,000,000
                   </TableCell>
                 </TableRow>
-                <TableRow key="side-headers" className={classes.highlightedLessBordered}>
+                <TableRow className={classes.highlightedLessBordered}>
                   <TableCell scope="row" className={classes.leftCells}>
                     Total Income
                   </TableCell>
@@ -145,7 +145,7 @@ export default function AcccessibleTable({ monthsInterval }) {
                     87,000,000
                   </TableCell>
                 </TableRow>
-                <TableRow key="side-headers"></TableRow>
+                <TableRow></TableRow>
               </TableBody>
             </Table>
           </Grid>
@@ -161,38 +161,38 @@ export default function AcccessibleTable({ monthsInterval }) {
                 </TableRow>
               </TableHead>
               <TableBody>
-                <TableRow key="side-headers" className={classes.highlightedRows}>
+                <TableRow className={classes.highlightedRows}>
                   {monthsInterval.map((month) => (
                     <TableCell scope="row">02,000,000</TableCell>
                   ))}
                 </TableRow>
-                <TableRow key="side-headers">
+                <TableRow>
                   {monthsInterval.map((month) => (
                     <TableCell scope="row">10,000,000</TableCell>
                   ))}
                 </TableRow>
-                <TableRow key="side-headers" className={classes.highlightedRows}>
+                <TableRow className={classes.highlightedRows}>
                   {monthsInterval.map((month) => (
                     <TableCell scope="row">3,000,000</TableCell>
                   ))}
                 </TableRow>
-                <TableRow key="side-headers">
+                <TableRow>
                   {monthsInterval.map((month) => (
                     <TableCell scope="row">12,000</TableCell>
                   ))}
                 </TableRow>
-                <TableRow key="side-headers" className={classes.highlightedRows}>
+                <TableRow className={classes.highlightedRows}>
                   {monthsInterval.map((month) => (
                     <TableCell scope="row">5,000,00</TableCell>
                   ))}
                 </TableRow>
-                <TableRow key="side-headers" className={classes.highlightedRows}>
+                <TableRow className={classes.highlightedRows}>
                   {monthsInterval.map((month) => (
                     <TableCell scope="row">10,000,000</TableCell>
                   ))}
                 </TableRow>
 
-                <TableRow key="side-headers"></TableRow>
+                <TableRow></TableRow>
               </TableBody>
             </Table>
           </Grid>
