@@ -76,13 +76,32 @@ export default function ContactParcelsInterestProvider(props) {
   };
 
   return (
-    <ContactDetailsContextProvider>
-      <Toolbar style={{ backgroundColor: "#F0F6F8" }}>
-        <Breadcrumbs
-          separator={<NavigateNextIcon fontSize="small" />}
-          aria-label="breadcrumb"
-        >
-          {checkModuleHistory() && (
+    <div style={{position: "absolute", top: "64px"}}>
+      <ContactDetailsContextProvider>
+        <Toolbar style={{ backgroundColor: "#F0F6F8" }}>
+          <Breadcrumbs
+            separator={<NavigateNextIcon fontSize="small" />}
+            aria-label="breadcrumb"
+          >
+            {checkModuleHistory() && (
+              <Link
+                style={{
+                  marginLeft: "5px",
+                  fontSize: "16px",
+                  cursor: "pointer",
+                }}
+                color="inherit"
+                onClick={() => {
+                  history.push("/");
+                  setStateNav((stateApp) => ({
+                    ...stateApp,
+                    contactFromMap: false,
+                  }));
+                }}
+              >
+                Map
+              </Link>
+            )}
             <Link
               style={{
                 marginLeft: "5px",
@@ -90,63 +109,46 @@ export default function ContactParcelsInterestProvider(props) {
                 cursor: "pointer",
               }}
               color="inherit"
-              onClick={() => {
-                history.push("/");
-                setStateNav((stateApp) => ({
-                  ...stateApp,
-                  contactFromMap: false,
-                }));
+              onClick={() => history.push("/contacts")}
+            >
+              Contacts
+            </Link>
+            <Link
+              style={{
+                marginLeft: "5px",
+                fontSize: "16px",
+                cursor: "pointer",
+              }}
+              color="inherit"
+              onClick={() => history.push(`/contact/details/${contactId}`)}
+            >
+              {contactData?.name}
+            </Link>
+            <Link
+              style={{
+                marginLeft: "5px",
+                fontSize: "16px",
+                cursor: "pointer",
+              }}
+              color="inherit"
+              onClick={() => history.push(`/contact/details/${contactId}/parcels`)}
+            >
+              Associated Interests
+            </Link>
+            <Typography
+              style={{
+                color: "#18AADD",
+                fontSize: "16px",
+                marginLeft: "5px",
               }}
             >
-              Map
-            </Link>
-          )}
-          <Link
-            style={{
-              marginLeft: "5px",
-              fontSize: "16px",
-              cursor: "pointer",
-            }}
-            color="inherit"
-            onClick={() => history.push("/contacts")}
-          >
-            Contacts
-          </Link>
-          <Link
-            style={{
-              marginLeft: "5px",
-              fontSize: "16px",
-              cursor: "pointer",
-            }}
-            color="inherit"
-            onClick={() => history.push(`/contact/details/${contactId}`)}
-          >
-            {contactData?.name}
-          </Link>
-          <Link
-            style={{
-              marginLeft: "5px",
-              fontSize: "16px",
-              cursor: "pointer",
-            }}
-            color="inherit"
-            onClick={() => history.push(`/contact/details/${contactId}/parcels`)}
-          >
-            Associated Interests
-          </Link>
-          <Typography
-            style={{
-              color: "#18AADD",
-              fontSize: "16px",
-              marginLeft: "5px",
-            }}
-          >
-            {parcelObj?.name}
-          </Typography>
-        </Breadcrumbs>
-      </Toolbar>
+              {parcelObj?.name}
+            </Typography>
+          </Breadcrumbs>
+        </Toolbar>
 
-      <ParcelsDetailCard id={parcelId}>{props.children}</ParcelsDetailCard>
-    </ContactDetailsContextProvider>
+        <ParcelsDetailCard id={parcelId}>{props.children}</ParcelsDetailCard>
+      </ContactDetailsContextProvider>
+    </div>
   );
 }
