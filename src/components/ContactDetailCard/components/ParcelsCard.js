@@ -13,7 +13,7 @@ import Button from '@material-ui/core/Button';
 
 const useStyles = makeStyles((theme) => ({
   root: {
-    padding: "23px 23px 0 23px",
+    padding: "10px 0 0 10px",
     width: "100%"
   },
 
@@ -87,20 +87,18 @@ export default function ParcelsCard(props) {
   }, [dataContactParcels]);
 
   return (
-
     <Button
       className={classes.button}
       fullWidth={true}
-      variant='outlined'
+      variant="outlined"
       onClick={() => {
-        history.push(`/contact/details/${props.contactData._id}/parcels`)
+        history.push(`/contact/details/${props.contactData._id}/parcels`);
       }}
-    // style={{justifyContent: "flex-start"}}
+      // style={{justifyContent: "flex-start"}}
     >
-
-      <div className={classes.root} >
+      <div className={classes.root}>
         <div>
-          <h4 style={{ marginTop: "0", float: "left" }}>Parcels ({count})</h4>
+          <h4 style={{ marginTop: "0", float: "left" }}>Tract Interests</h4>
           {/* <IconButton
           size="small"
           className={classes.addIcon}
@@ -121,10 +119,15 @@ export default function ParcelsCard(props) {
               <br />
               <span className={classes.lastContactedSpan}>{netAcres}</span>
             </h5>
-            <h5 className={classes.h5}>
+            {/* <h5 className={classes.h5}>
               Net Royalty Acres
               <br />
               <span className={classes.lastContactedSpan}>{nra}</span>
+            </h5> */}
+            <h5 className={classes.h5}>
+              Number of Interests
+              <br />
+              <span className={classes.lastContactedSpan}>{count}</span>
             </h5>
           </div>
         </div>
