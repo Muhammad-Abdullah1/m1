@@ -58,6 +58,7 @@ const ExportOwnerAndContacts = ({
   total,
   open,
   rows,
+  type,
 }) => {
   const classes = useStyles();
   const [stateApp, setStateApp] = useContext(AppContext);
@@ -86,6 +87,7 @@ const ExportOwnerAndContacts = ({
       setStateApp,
       userId: stateApp.user.mongoId,
       requestPayload: {
+        type,
         total,
         search,
         filters,
