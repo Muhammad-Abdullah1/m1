@@ -1,5 +1,5 @@
 import GlobalSettings from "..//..//..//GlobalSettings.js";
-
+import vf_currency from "components/Shared/valueformatters/vf_currency";
 
 const unitsColumnHeaders = [
   {
