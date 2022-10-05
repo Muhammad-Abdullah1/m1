@@ -20,6 +20,7 @@ import { GET_META_DATA } from "graphQL/useQueryGetMetaData";
 import { UPDATE_META_DATA } from "graphQL/useMutationUpdateMetaData";
 import { GET_ES_SIMPLE_FILTER } from "graphQL/useQueryESSimpleFilter";
 import CustomFieldSelect from "components/Shared/M1nTable/components/SubComponents/CustomFieldSelect";
+import ReactSelectField from "components/Shared/M1nTable/components/SubComponents/ReactSelectField";
 
 const useStyles = makeStyles((theme) => ({
   actionBar: ({ isBackground }) => ({
@@ -230,6 +231,19 @@ const CodeMapping = () => {
                         <LongIcon />
                       </Grid>
                       <Grid item xs={4}>
+                      {selectedMeta.type === "multiselect" ? (
+                        <ReactSelectField
+                          index={index}
+                          fullWidth
+                          variant="outlined"
+                          valueMarginLeft={5}
+                          isSingleSelect={false}
+                          dropdownOptions={selectedMeta?.dropdownOptions || []}
+                          column={selectedMeta}
+                          value={value ? value.to : ""}
+                          onCustomKeyChange={(value) => onSelect(value, selectedMeta, code)}
+                        />
+                      ) : (
                         <CustomFieldSelect
                           index={index}
                           fullWidth
@@ -238,10 +252,9 @@ const CodeMapping = () => {
                           dropdownOptions={selectedMeta?.dropdownOptions || []}
                           column={selectedMeta}
                           value={value ? value.to : ""}
-                          onCustomKeyChange={(value) =>
-                            onSelect(value, selectedMeta, code)
-                          }
+                          onCustomKeyChange={(value) => onSelect(value, selectedMeta, code)}
                         />
+                      )}
                       </Grid>
                     </Grid>
                   )
