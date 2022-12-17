@@ -21,7 +21,7 @@ import { usetableStyles } from "./style";
 import convert_date from "components/Shared/valueformatters/convert_date";
 import { agreementTypes } from "components/ShapeDetailCard/Common/SummaryTable/agreementDefaultData";
 
-function AgreementOwnersTractsTable(props) {
+function RelatedAgreementsTable(props) {
   const classes = usetableStyles();
   const [isDeletePopup, setDeletePopup] = useState(false);
   const { moduleId } = props;
@@ -155,4 +155,4 @@ function AgreementOwnersTractsTable(props) {
   );
 }
 
-export default React.memo(TableESHOC(AgreementOwnersTractsTable), deepEqualObjects);
+export default React.memo(TableESHOC(RelatedAgreementsTable), deepEqualObjects);
