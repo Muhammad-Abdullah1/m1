@@ -26,32 +26,14 @@ describe('Related Tracts Uploader Spec', () => {
 
             cy.verifyApiResponse('@getESSimpleSearchApi', { responseTimeout: longTimeout }).then(response => {
                 cy.log('==== STEP: OPEN UPLOADER ====')
-
-                cy.get('#addButtonArrowIcon', { timeout: longTimeout }).click()
-                cy.get("[id='menu-item-Import Agreements']", { timeout: longTimeout }).click()
-
-                cy.get('.MuiTypography-root', { timeout: longTimeout }).contains("Agreement Upload (Agreement Header Info)", { timeout: longTimeout }).click()
-
-                cy.get('.MuiListItem-root', { timeout: longTimeout }).contains("Agreement Upload (Related Tracts)", { timeout: longTimeout }).click()
+                cy.openAgreementUploader("Agreement Upload (Related Tracts)")
 
                 cy.log('==== STEP: UPLOAD FILE ====')
                 cy.get('input[type=file]', { force: true }).selectFile('cypress/files/Sample_AGREEMENT_RELATED_TRACTS_Upload_20221217.csv', {
                     force: true
                 })
 
-                cy.log('==== STEP: CHECK IF ALL FIELDS ARE MAPPED ====')
-                cy.get("#headerTable", { timeout: longTimeout }).should("be.visible")
-                    .find("tr")
-                    .then((row) => {
-                        const totalRows = row.length - 1
-                        // row.length will give you the row count
-                        for (let i = 0; i < totalRows; i++) {
-                            cy.get(`#checkbox-${i}`).scrollIntoView()
-                                .should('not.be.visible') // Passes
-                                .should('be.checked')
-                        }
-                    });
-
+                cy.checkFieldsMapping()
                 // cy.get("#agreement-outlined", { timeout: longTimeout }).click()
                 // cy.get("[id='Only create new']", { timeout: longTimeout }).click()
 
@@ -68,23 +50,8 @@ describe('Related Tracts Uploader Spec', () => {
                         cy.log(totalRows)
                         cy.log(row.length)
                         //row.length will give you the row count
-                        let tractData = []
 
-                        for (let i = 1; i < totalRows; i++) {
-                            // eslint-disable-next-line no-loop-func
-                            cy.getTableCell('Agreement Number', i).then(($tableCell) => {
-                                cy.wrap($tableCell).scrollIntoView().then(function ($numberCellText) {
-                                    cy.getTableCell('Parcel Name', i).then(($tableCell) => {
-                                        cy.wrap($tableCell).scrollIntoView().then(function ($nameCellText) {
-                                            tractData.push({ agreementNumber: $numberCellText.text(), parcelName: $nameCellText.text(), })
-                                            cy.wrap(tractData).as('tractData');
-                                        })
-
-                                    })
-                                })
-
-                            })
-                        }
+                        cy.getDataFromGrid('Parcel Name', totalRows)
 
                         cy.log('==== STEP: CLICK ON UPLOAD BUTTON ====')
                         cy.get("#continueButton", { timeout: longTimeout }).scrollIntoView().should('not.be.disabled').click()
@@ -125,12 +92,12 @@ describe('Related Tracts Uploader Spec', () => {
                                             )
                                         cy.log(JSON.stringify(filesNames))
 
-                                        cy.get('@tractData').then(tractData => {
+                                        cy.get('@gridData').then(gridData => {
                                             console.log("agreement final: ", agreementName)
                                             console.log("agreement number final: ", agreementNumber)
-                                            console.log("tractData final: ", tractData)
+                                            console.log("gridData final: ", gridData)
 
-                                            const tractNames = tractData.filter(td => td.agreementNumber === agreementNumber)?.map((tract) => tract.parcelName)
+                                            const tractNames = gridData.filter(td => td.agreementNumber === agreementNumber)?.map((tract) => tract.parcelName)
 
                                             console.log("tractNames final: ", tractNames)
                                             expect(filesNames).to.deep.eq(tractNames)
