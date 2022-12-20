@@ -38,7 +38,7 @@ describe('Related Wells Uploader Spec', () => {
 
                 cy.wait(5000)
 
-                cy.log('==== STEP: EXTRACT TRACT DATA FROM THE TABLE  ====')
+                cy.log('==== STEP: EXTRACT WELL DATA FROM THE TABLE  ====')
                 cy.get("#materialTable", { timeout: longTimeout }).should("be.visible").get('.MuiTable-root')
                     .find("tr")
                     .then((row) => {
@@ -53,8 +53,8 @@ describe('Related Wells Uploader Spec', () => {
                         cy.get("#continueButton", { timeout: longTimeout }).scrollIntoView().should('not.be.disabled').click()
 
                         cy.log('==== STEP: VERIFY EXPORT STATUS ====')
-                        // cy.get('.MuiTypography-root.MuiTypography-caption', { timeout: extraTimeout }).contains("Export successfully completed", { timeout: longTimeout }).should('be.visible')
-                        cy.wait(9000)
+                        cy.get('.MuiTypography-root.MuiTypography-caption', { timeout: extraTimeout }).contains("Export successfully completed", { timeout: longTimeout }).should('be.visible')
+                        // cy.wait(9000)
                         cy.log('==== STEP: VERIFYING RELATED WELLS FOR AGREEMENTS ====')
                         agreementData.forEach(data => {
                             cy.visit('http://localhost:3000/land/agreements')
@@ -93,7 +93,7 @@ describe('Related Wells Uploader Spec', () => {
                                             console.log("wellApiNumbers: ", wellApiNumbers)
                                             console.log("gridData final: ", gridData)
 
-                                            const wellApiNumberByUploader = gridData.filter(td => td.agreementNumber === agreementNumber)?.map((tract) => tract.apiNumber10Digit)
+                                            const wellApiNumberByUploader = gridData.filter(td => td.agreementNumber === agreementNumber)?.map((well) => well.apiNumber10Digit)
 
                                             console.log("wellApiNumberByUploader final: ", wellApiNumberByUploader)
 
@@ -105,11 +105,20 @@ describe('Related Wells Uploader Spec', () => {
                                         })
 
 
-
                                     })
                                 })
                             })
                         })
+
+                        agreementData.forEach(data => {
+                            cy.log(`==== STEP: DELETE AGREEMENT : ${data.name} FROM THE GRID ====`)
+                            cy.visit('http://localhost:3000/land/agreements')
+
+                            cy.get('#addButton', { timeout: longTimeout }).should('be.visible')
+                            cy.deleteAndVerifyAgreement(data.name, data.number)
+
+                            cy.wait(5000)
+                        });
                     })
 
             })
