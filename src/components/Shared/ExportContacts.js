@@ -101,6 +101,7 @@ const ExportContacts = ({
         esIndex,
         isSelectAll: isAllRowsSelected,
         contactIds: rows.map(row => row._id),
+        contactIdKey: '_id',
         datasets: {
           exportContacts: exportContacts,
           exportContactsPurchase: exportContacts,
