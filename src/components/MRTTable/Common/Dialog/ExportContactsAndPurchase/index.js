@@ -75,7 +75,8 @@ const ExportContactsAndPurchase = ({
   const classes = useStyles();
   const modalClass = Modals();
   const { user } = globalStateController.useState(['user']);
-  const getUser = user.get({ noproxy: true }); const client = useApolloClient();
+  const getUser = user.get({ noproxy: true });
+  const client = useApolloClient();
   const dispatch = useDispatch();
   const { control } = useForm();
 
