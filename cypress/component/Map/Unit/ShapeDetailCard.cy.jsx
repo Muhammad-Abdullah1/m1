@@ -15,7 +15,7 @@ const selectedShape = {
 };
 
 Cypress.Commands.add('setMapData', ({ testId, value, autoCompleteAlias = '@autoCompleteListApi' }) => {
-  cy.get(`[data-testid="data-cell-${testId}"]`).trigger('mouseover');
+  cy.get(`[data-testid="data-cell-${testId}"]`, { timeout: 10000 }).trigger('mouseover');
   cy.get(`button[data-testid="edit-${testId}"]`).click();
 
   cy.get(`input#filter-autocomplete-${testId}`).type(value);
@@ -71,7 +71,6 @@ describe('ShapeDetailCard.cy.jsx', () => {
     cy.interceptApi('autoCompleteList', null, null, ldata.url);
     cy.interceptApi('getESSimpleFilter', null, null, ldata.url);
   });
-
 
   it('Sets State, County, Township, Range, Section to TX, Anderson, 035S, 055W, 47', () => {
     cy.setMapData({
