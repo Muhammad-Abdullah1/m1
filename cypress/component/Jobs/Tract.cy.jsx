@@ -2,7 +2,7 @@
 import BulkUpload from 'components/BulkUpload/BulkUpload';
 import ldata from '../../fixtures/ldata.json';
 import { headers } from '../../cypressUtils/cypressHeaders';
-import { VERIFY_TRACTS_JOB } from 'graphQL/useMutationCypressVerifyTractsJob';
+import { VERIFY_SHAPE_UPLOAD_JOB } from 'graphQL/useMutationCypressVerifyShapeUploadJob';
 import { basic_timeouts } from '../../cypressUtils/data';
 
 // Define the filename for the CSV file
@@ -12,9 +12,7 @@ const fileName = 'TEST_TRACTS_Upload.csv';
 describe('BulkUpload Component Tract Upload', () => {
   // Before each test case, mount the BulkUpload component
   beforeEach(() => {
-    cy.viewport(1800, 1200).mount(
-      <BulkUpload routes={[]} initialJobType="TRACTS" />
-    );
+    cy.viewport(1800, 1200).mount(<BulkUpload routes={[]} initialJobType="TRACTS" />);
   });
 
   // Test case for Tracts Upload functionality
@@ -39,20 +37,18 @@ describe('BulkUpload Component Tract Upload', () => {
     // Intercept and wait for the createJob request, then perform assertions
     cy.interceptAndWait(
       ['createJob'],
-      (alias) => {
+      alias => {
         cy.get('#Upload-button').click(); // Click the Upload button
 
-        cy.wait(alias, { timeout: basic_timeouts.longTimeout }).then(
-          (response) => {
-            const jobId = response.request.body.variables.jobId; // Extract jobId from the response
+        cy.wait(alias, { timeout: basic_timeouts.longTimeout }).then(response => {
+          const jobId = response.request.body.variables.jobId; // Extract jobId from the response
 
-            const callback = (res) => {
-              // Callback function
-            };
+          const callback = res => {
+            // Callback function
+          };
 
-            cy.pollJobStatus({ jobId, callback }); // Poll the job status
-          }
-        );
+          cy.pollJobStatus({ jobId, callback }); // Poll the job status
+        });
       },
       { wait: false } // Set wait option to false
     );
@@ -66,31 +62,32 @@ describe('BulkUpload Component Tract Upload', () => {
       url: ldata.url,
       headers: headers,
       body: {
-        operationName: 'verifyTractsJob',
+        operationName: 'verifyShapeUploadJob',
         variables: {
-          _id: "6634b60129c95c897bd1736e",
+          _id: '6634b60129c95c897bd1736e',
           royalty_interest: '0.00067827',
           offer_price: '10000',
           max_offer_price: '11570',
           offer_price_nma: '12000',
           max_offer_price_nma: '16000',
-          name: 'TEST UPLOAD PARCEL A-678'
+          name: 'TEST UPLOAD PARCEL A-678',
+          shapeType: 'parcel',
+          campaignName: 'Summer Camapaign',
         },
-        query: VERIFY_TRACTS_JOB.loc.source.body, // GraphQL query
+        query: VERIFY_SHAPE_UPLOAD_JOB.loc.source.body, // GraphQL query
       },
       timeout: basic_timeouts.longTimeout, // Set timeout
-    }).then((response) => {
-      const res = response.body.data.verifyTractsJob; // Extract response data
-
+    }).then(response => {
+      const res = response.body.data.verifyShapeUploadJob; // Extract response data
 
       Cypress.log({
         name: 'Check Tract Added',
-        message: res.data.isTractAdded,
+        message: res.data.isShapeAdded,
       });
 
       Cypress.log({
         name: 'Check Tract Updated',
-        message: res.data.isTractUpdated,
+        message: res.data.isShapeUpdated,
       });
 
       // Assertions
