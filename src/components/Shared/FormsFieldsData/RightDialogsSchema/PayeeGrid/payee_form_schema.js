@@ -1,3 +1,4 @@
+import { InputAdornment } from '@material-ui/core';
 import { GET_ES_SIMPLE_SEARCH } from 'graphQL/useQueryESSimpleSearch';
 
 const payeeForm = ({ setValue }) => {
@@ -30,6 +31,7 @@ const payeeForm = ({ setValue }) => {
 			},
 			onChange: contact => {
 				setValue('payeeName', contact);
+				setValue('payeeAddress', contact?.primaryAddress || contact?.address1 || contact?.address2 || '');
 			},
 		},
 		{
@@ -46,6 +48,9 @@ const payeeForm = ({ setValue }) => {
 				setValue('paymentAllocation', value);
 			},
 			type: 'number',
+			InputProps: {
+				endAdornment: <InputAdornment position="end">%</InputAdornment>,
+			},
 		},
 		{
 			label: 'Payment Amount',
@@ -54,6 +59,9 @@ const payeeForm = ({ setValue }) => {
 				setValue('paymentAmount', value);
 			},
 			type: 'number',
+			InputProps: {
+				endAdornment: <InputAdornment position="end">$</InputAdornment>,
+			},
 		},
 
 		// drop down menu with default option
