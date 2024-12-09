@@ -154,12 +154,12 @@ export default function CampaignNameField(props) {
 			};
 
 		if (reason === 'select-option') {
-			campaign = campaignfiltersData.getDbFilters.hits.find(hit => hit.key === values[values.length - 1]);
+			campaign = campaignfiltersData?.getDbFilters?.hits?.find(hit => hit.key === values[values.length - 1]);
 			if (campaign) {
 				payload.descriptorObject = campaign.original[0]?._id;
 			}
 		} else {
-			const deletedCampaign = campaignfiltersData.getDbFilters.hits.find(
+			const deletedCampaign = campaignfiltersData?.getDbFilters?.hits?.find(
 				hit => hit.key === inputValue.find(v => !values.includes(v))
 			);
 			if (deletedCampaign) {
