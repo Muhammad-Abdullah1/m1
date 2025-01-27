@@ -14,10 +14,10 @@ function trim(str) {
 	return str.replace(/^\s+|\s+$/gm, '');
 }
 
-const TWO = 2;
-const ALPHA_INDEX = 3;
-const HEX_LENGTH = 16;
-const ROUND = 255;
+export const TWO = 2;
+export const ALPHA_INDEX = 3;
+export const HEX_LENGTH = 16;
+export const ROUND = 255;
 export function RGBAToHexA(rgba) {
 	var inParts = rgba.substring(rgba.indexOf('(')).split(','),
 		r = parseInt(trim(inParts[0].substring(1)), 10),
